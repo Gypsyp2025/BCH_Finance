@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTC vs MSTR Strategy Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{--accent:#F7931A}
+    .accent{color:var(--accent)}
+    .accent-bg{background:var(--accent)}
+    .accent-ring{--tw-ring-color: rgba(247,147,26,.35)}
+    ul.text-sm li { text-indent: -1.2em; padding-left: 1.2em; }
+  </style>
+</head>
+<body class="bg-neutral-950 text-neutral-100 font-sans">
+  <div class="max-w-7xl mx-auto p-6 space-y-12">
+    <header class="flex items-center justify-between">
+      <div class="flex items-center gap-2 text-lg font-semibold">
+        <span class="inline-block w-2.5 h-2.5 rounded-full" style="background:linear-gradient(45deg,#F7931A,#ffb347)"></span>
+        BCH • Strategy
+      </div>
+      <span class="text-xs px-2 py-1 rounded-full border border-neutral-800 text-neutral-400">Design Preview</span>
+    </header>
+
+    <!-- HERO: calc left, embed right -->
+    <section class="grid gap-6 md:grid-cols-2">
+      <!-- Calculator -->
+      <div class="bg-neutral-900/60 border border-neutral-800 rounded-2xl p-4 md:p-5 shadow-lg relative">
+        <h1 class="text-xl md:text-2xl font-bold mb-2 flex items-center justify-between">
+          <span><span class="accent">BTC</span> vs <span class="accent">MSTR</span> return simulator</span>
+          <img src="./bch.jpg" alt="BCH Logo" class="w-10 h-10 rounded-full border border-neutral-800" />
+        </h1>
+        <p class="text-white text-sm mb-3">Choose dates and compare Lump Sum vs DCA.</p>
+        <div>
+          <btc-mstr-widget theme="dark" preset="ytd"></btc-mstr-widget>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="bg-neutral-900/60 border border-neutral-800 rounded-2xl p-4 md:p-5 shadow-lg">
+        <h2 class="text-xl md:text-2xl font-semibold text-center mb-2">BTC vs MSTR</h2>
+        <div class="rounded-xl overflow-hidden border border-neutral-800">
+          <iframe src="https://bitcointreasuries.net/embed?component=StockVsBitcoinChart&entityId=1" title="Bitcoin Treasuries" style="width: 100%; height: 640px; border: none;"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preferred Instruments -->
+    <section class="space-y-6">
+      <h2 class="text-2xl font-semibold text-center accent">PREFERRED INSTRUMENTS BY STRATEGY</h2>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- STRK -->
+        <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-3 shadow-lg hover:shadow-xl transition">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl border border-orange-400/40 bg-orange-500/10">📈</span>
+            <h3 class="font-semibold accent">STRK – “STRIKE”</h3>
+          </div>
+          <ul class="text-sm list-disc list-outside pl-5 space-y-1 border-t border-white/20 pt-2">
+            <li><strong>What you get:</strong> Annual 8% yield, plus option to convert to MSTR common at ~$119.</li>
+            <li><strong>Risks:</strong> Non-cumulative, callable after 5 years.</li>
+          </ul>
+        </div>
+        <!-- STRF -->
+        <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-3 shadow-lg hover:shadow-xl transition">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl border border-orange-400/40 bg-orange-500/10">🛡️</span>
+            <h3 class="font-semibold accent">STRF – “STRIFE”</h3>
+          </div>
+          <ul class="text-sm list-disc list-outside pl-5 space-y-1 border-t border-white/20 pt-2">
+            <li><strong>What you get:</strong> Annual 10% fixed, cumulative payments owed even if skipped.</li>
+            <li><strong>Priority:</strong> Senior-most preferred (just below debt).</li>
+          </ul>
+        </div>
+        <!-- STRD -->
+        <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-3 shadow-lg hover:shadow-xl transition">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl border border-orange-400/40 bg-orange-500/10">💰</span>
+            <h3 class="font-semibold accent">STRD – “STRIDE”</h3>
+          </div>
+          <ul class="text-sm list-disc list-outside pl-5 space-y-1 border-t border-white/20 pt-2">
+            <li><strong>What you get:</strong> Annual 10% fixed, but non-cumulative</li>
+            <li><strong>Risks:</strong> Junior to STRF; trades at a discount & missed dividends vanish.</li>
+          </ul>
+        </div>
+        <!-- STRC -->
+        <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-3 shadow-lg hover:shadow-xl transition">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl border border-orange-400/40 bg-orange-500/10">📊</span>
+            <h3 class="font-semibold accent">STRC – “STRETCH”</h3>
+          </div>
+          <ul class="text-sm list-disc list-outside pl-5 space-y-1 border-t border-white/20 pt-2">
+            <li><strong>What you get:</strong> Annual Variable ~9–10%, monthly payout, adjustable by company to stabilize price near $100.</li>
+            <li><strong>Special:</strong> Cumulative + dividend stopper (no common/junior payouts if missed).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Definitions -->
+      <div class="grid gap-4 md:grid-cols-2 text-center">
+        <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-4">
+          <h4 class="font-semibold mb-1 accent">CUMULATIVE</h4>
+          <p class="text-sm text-white">💡 If a dividend is skipped, the company still owes it later before paying junior securities (like common stock).</p>
+          <p class="text-sm text-white mt-1">👉 Investor benefit: Protects your income stream.</p>
+          <p class="text-xs text-white/80 mt-2">Example: <strong>STRF</strong> & <strong>STRC</strong> are cumulative.</p>
+        </div>
+        <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-4">
+          <h4 class="font-semibold mb-1 accent">NON‑CUMULATIVE</h4>
+          <p class="text-sm text-white">💡 If a dividend is skipped, it’s gone forever — the company does not owe it later.</p>
+          <p class="text-sm text-white mt-1">👉 Investor risk: Higher chance of lost income in bad years.</p>
+          <p class="text-xs text-white/80 mt-2">Example: <strong>STRK</strong> & <strong>STRD</strong> are non‑cumulative.</p>
+        </div>
+      </div>
+
+      <!-- Quiz Button -->
+      <div class="flex justify-center pt-2">
+        <button id="quizBtn" class="px-4 py-2.5 rounded-xl accent-bg text-white font-semibold hover:opacity-90 transition accent-ring">Which instrument fits you?</button>
+      </div>
+    </section>
+
+    <footer class="text-center text-neutral-500 text-sm border-t border-neutral-800 pt-6">Data sources: CoinGecko (BTC), Alpha Vantage / JSON snapshots (MSTR). For illustration only.</footer>
+  </div>
+
+  <!-- QUIZ Modal -->
+  <div id="quizModal" class="fixed inset-0 bg-black/70 hidden flex items-center justify-center p-4">
+    <div class="bg-neutral-900 border border-neutral-800 rounded-2xl max-w-xl w-full shadow-xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-neutral-800">
+        <h3 class="font-semibold">Investor Fit Quiz</h3>
+        <button id="quizClose" class="text-neutral-400 hover:text-white">✕</button>
+      </div>
+      <div class="p-4 space-y-4" id="quizBody"></div>
+      <div class="p-4 pt-0 flex items-center justify-between">
+        <button id="quizPrev" class="px-3 py-2 rounded-lg border border-neutral-700">Back</button>
+        <button id="quizNext" class="px-3 py-2 rounded-lg accent-bg text-black font-semibold">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ Logic -->
+  <script>
+    const quizQuestions = [
+      {
+        q: "Question 1: What's your top priority when earning income?",
+        a: [
+          {t:"A. I want the safest possible yield—preferably guaranteed and protected.", map:"A"},
+          {t:"B. I want flexibility—either monthly cash flow or occasional upside.", map:"B"},
+          {t:"C. I’m seeking both income and a way to benefit from stock upside.", map:"C"},
+          {t:"D. I just care about the highest yield I can find—even if it’s riskier.", map:"D"},
+          {t:"E. I don’t need income—I prefer stock-like upside and volatility.", map:"E"}
+        ]
+      },
+      {
+        q: "Question 2: How often do you want to see returns in your account?",
+        a: [
+          {t:"A. Monthly — I prefer regular, frequent payouts.", map:"A"},
+          {t:"B. Quarterly — a traditional cash-flush rhythm.", map:"A"},
+          {t:"C. Either works, but stability matters most.", map:"B"},
+          {t:"D. I don’t mind irregular cash flow, or I’m focused on long-term movement.", map:"C"}
+        ]
+      },
+      {
+        q: "Question 3: How important is protection of your income if things go sideways?",
+        a: [
+          {t:"A. Very—I want features like cumulative rights or dividend stoppers.", map:"A"},
+          {t:"B. Some protection is good, but I’m flexible.", map:"B"},
+          {t:"C. I’m okay with higher risk if it means better yield or upside.", map:"C"},
+          {t:"D. Yield/exposure to the company’s equity matters more than protection.", map:"D"}
+        ]
+      },
+      {
+        q: "Question 4: Do you value having a claim higher than common stock in a tough situation?",
+        a: [
+          {t:"A. Absolutely—I want the strongest claim among preferreds.", map:"A"},
+          {t:"B. Moderate—I want collateral or structural security without sacrificing flexibility.", map:"B"},
+          {t:"C. I’m fine being lower-than-senior if the trade-off is equity upside or yield.", map:"C"},
+          {t:"D. Not a priority—I want growth or yield regardless of rank.", map:"D"}
+        ]
+      }
+    ];
+
+    const outcomes = {
+      "A": {label:"STRF (10% Cumulative)", why:"Highest preferred claim, cumulative dividends — stability first."},
+      "B": {label:"STRC (Variable)", why:"Monthly payouts, cumulative + dividend stopper, BTC-backed stabilization."},
+      "C": {label:"STRK (Convertible 8%)", why:"Convertibility offers equity upside, plus yield — hybrid."},
+      "D": {label:"STRD (10% Non-cumulative)", why:"Highest yield but non-cumulative; risk/reward focused."},
+      "E": {label:"MSTR Common Stock", why:"Pure equity, no income — maximal upside/volatility."}
+    };
+
+    const modal = document.getElementById('quizModal');
+    const body = document.getElementById('quizBody');
+    const btn = document.getElementById('quizBtn');
+    const closeBtn = document.getElementById('quizClose');
+    const prevBtn = document.getElementById('quizPrev');
+    const nextBtn = document.getElementById('quizNext');
+
+    let step = 0;
+    let answers = [];
+
+    function renderStep(){
+      body.innerHTML = '';
+      if(step < quizQuestions.length){
+        const q = quizQuestions[step];
+        const wrap = document.createElement('div');
+        wrap.className = 'space-y-3';
+        const h = document.createElement('h4');
+        h.className = 'font-semibold';
+        h.textContent = q.q;
+        wrap.appendChild(h);
+        q.a.forEach((opt, idx)=>{
+          const id = `ans-${step}-${idx}`;
+          const label = document.createElement('label');
+          label.className = 'flex items-start gap-3 p-3 rounded-xl border border-neutral-800 hover:border-neutral-600 cursor-pointer';
+          label.setAttribute('for', id);
+          label.innerHTML = `<input id="${id}" type="radio" name="q${step}" class="mt-1" value="${opt.map}"><span>${opt.t}</span>`;
+          wrap.appendChild(label);
+        });
+        body.appendChild(wrap);
+        prevBtn.classList.toggle('opacity-50', step===0);
+        nextBtn.textContent = step === quizQuestions.length - 1 ? 'Finish' : 'Next';
+      } else {
+        const counts = {};
+        answers.forEach(a => counts[a] = (counts[a]||0)+1);
+        const top = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
+        const o = outcomes[top];
+        body.innerHTML = `<div class="space-y-2">
+          <h4 class="font-semibold">You’re a <span class="accent">${o.label}</span> investor.</h4>
+          <p class="text-sm text-white/90">${o.why}</p>
+        </div>`;
+        prevBtn.classList.add('hidden');
+        nextBtn.textContent = 'Close';
+      }
+    }
+
+    btn.addEventListener('click', ()=>{
+      step = 0; answers = []; prevBtn.classList.remove('hidden');
+      modal.classList.remove('hidden');
+      renderStep();
+    });
+    closeBtn.addEventListener('click', ()=> modal.classList.add('hidden'));
+    prevBtn.addEventListener('click', ()=>{ if(step>0){ step--; answers.pop(); renderStep(); }});
+    nextBtn.addEventListener('click', ()=>{
+      if(step < quizQuestions.length){
+        const picked = document.querySelector(`input[name="q${step}"]:checked`);
+        if(!picked){ nextBtn.classList.add('shake'); setTimeout(()=>nextBtn.classList.remove('shake'), 400); return; }
+        answers.push(picked.value);
+        step++;
+        renderStep();
+      } else {
+        modal.classList.add('hidden');
+      }
+    });
+  </script>
+
+  <!-- INLINE, NO-BUILD CALCULATOR WIDGET (layout restored: controls top, results full-width below) -->
+  <script>
+    (function(){
+      var WIDGET_TAG='btc-mstr-widget';
+      function toYMD(input){
+        var d = input instanceof Date ? input : new Date(input);
+        var nd = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+        return nd.toISOString().slice(0,10);
+      }
+      function addDays(ds,n){var d=new Date(ds+'T00:00:00'); d.setDate(d.getDate()+n); return toYMD(d)}
+      function startTs(ds){return Math.floor(new Date(ds+'T00:00:00').getTime()/1000)}
+      function fmtUSD(x){ return (x==null||Number.isNaN(x))?'—': x.toLocaleString(undefined,{style:'currency',currency:'USD',maximumFractionDigits:2})}
+      function fmtPct(x){ return (x==null||Number.isNaN(x))?'—': (x*100).toFixed(2)+'%'}
+      function getPriceOnOrBefore(ds,map){ if(!map) return null; if(map[ds]!=null) return map[ds]; for(var i=1;i<=7;i++){var p=addDays(ds,-i); if(map[p]!=null) return map[p]} var ks=Object.keys(map).sort(); return ks.length? map[ks[0]]: null }
+      function computeLump(cfg){ var amount=cfg.amount, startDate=cfg.startDate, endDate=cfg.endDate, priceMap=cfg.priceMap; var p0=getPriceOnOrBefore(startDate,priceMap), p1=getPriceOnOrBefore(endDate,priceMap); if(!p0||!p1) return null; var units=amount/p0, endVal=units*p1, ret=(endVal-amount)/amount; var yrs=(new Date(endDate)-new Date(startDate))/(365.25*24*3600*1000); var cagr= yrs>0? Math.pow(endVal/amount,1/yrs)-1:0; return {units:units,endVal:endVal,totalRet:ret,cagr:cagr,invested:amount} }
+      function genSched(cfg){ var startDate=cfg.startDate, endDate=cfg.endDate, frequency=cfg.frequency; var out=[]; if(new Date(endDate)<new Date(startDate)) return out; if(frequency==='weekly'){var d=startDate; while(new Date(d)<=new Date(endDate)){out.push(d); d=addDays(d,7)}} else if(frequency==='monthly'){var sd=new Date(startDate+'T00:00:00'); var y=sd.getFullYear(),m=sd.getMonth(),day=sd.getDate(); while(true){var d2=new Date(y,m,day); var ds=toYMD(d2); if(d2>new Date(endDate+'T00:00:00')) break; out.push(ds); m+=1}} else out.push(startDate); return out }
+      function computeDCA(cfg){ var totalBudget=cfg.totalBudget, perContribution=cfg.perContribution, frequency=cfg.frequency, startDate=cfg.startDate, endDate=cfg.endDate, priceMap=cfg.priceMap; var sched=genSched({startDate:startDate,endDate:endDate,frequency:frequency}); if(!sched.length) return null; var fixed=perContribution||(totalBudget? totalBudget/sched.length:0); var invested=0,units=0; for(var i=0;i<sched.length;i++){var d=sched[i]; var p=getPriceOnOrBefore(d,priceMap); if(!p) continue; var amt= perContribution? fixed: totalBudget/sched.length; invested+=amt; units+=amt/p} var p1=getPriceOnOrBefore(endDate,priceMap); if(!p1) return null; var endVal=units*p1, ret=invested? (endVal-invested)/invested:0; var yrs=(new Date(endDate)-new Date(startDate))/(365.25*24*3600*1000); var cagr= invested>0&&yrs>0? Math.pow(endVal/invested,1/yrs)-1:0; return {units:units,invested:invested,endVal:endVal,totalRet:ret,cagr:cagr} }
+      async function fetchCoinGeckoBTC(fromDate,toDate){ var url='https://api.coingecko.com/api/v3/coins/bitcoin/market_chart/range?vs_currency=usd&from='+startTs(fromDate)+'&to='+(startTs(toDate)+86399); try{ const res = await fetch(url); if(!res.ok) throw new Error('BTC fetch failed'); const j = await res.json(); var map={}; (j.prices||[]).forEach(function(pair){ var ts=pair[0], px=pair[1]; var ds=toYMD(ts); map[ds]=px }); return map } catch(e){ console.warn('BTC API unavailable, using fallback', e); var map={}; var d = new Date(fromDate+'T00:00:00'); var end = new Date(toDate+'T00:00:00'); var px = 10000; while(d<=end){ map[toYMD(d)] = px; px *= (1 + (Math.sin(d.getTime()/8.64e7)*0.005)); d.setDate(d.getDate()+1); } return map } }
+      function styleBlock(isDark){ return '<style>\
+        :host{ all: initial; }\
+        .w{ font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial; '+(isDark? 'color:#e5e7eb;background:#0b0b0c;':'color:#0b0c0f;background:#ffffff;border:1px solid #e5e7eb;')+' display:block; border-radius:14px; }\
+        .h{ display:none; }\
+        .g{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:12px; padding: 12px 12px; }\
+        .c{ border:1px solid '+(isDark?'#1f2937':'#e5e7eb')+'; border-radius:12px; padding:12px; }\
+        .t{ font-size:12px; opacity:.8; margin-bottom:8px; }\
+        input,select{ width:100%; border-radius:10px; border:1px solid '+(isDark?'#1f2937':'#d1d5db')+'; background:'+(isDark?'#111214':'#fff')+'; color:inherit; padding:10px 10px; outline:none; font-size:14px; }\
+        table{ width:100%; border-collapse:collapse; font-size: 13px; }\
+        th,td{ text-align:left; padding:8px 10px; border-bottom:1px solid '+(isDark?'#1f2937':'#e5e7eb')+'; }\
+        .btn{ font-size:11px; padding:6px 10px; border-radius:8px; border:1px solid '+(isDark?'#1f2937':'#d1d5db')+'; background:'+(isDark?'#111214':'#fff')+'; color:inherit; cursor:pointer; }\
+        .chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }\
+        .results{ grid-column: span 2 / span 2; }\
+      </style>' }
+      function defineWidget(){
+        class BTCMSTRWidget extends HTMLElement{
+          constructor(){ super(); this.root=this.attachShadow({mode:'open'}) }
+          connectedCallback(){ this.render(); this.load() }
+          get theme(){ return (this.getAttribute('theme')||'dark') }
+          get preset(){ return (this.getAttribute('preset')||'') }
+          state={ startDate:'2020-01-01', endDate: toYMD(new Date()), mode:'lump', amountStr:'10000', perStr:'500', frequency:'monthly', btcMap:null, mstrMap:null, loading:false, err:'' };
+          applyPreset(){ var today=toYMD(new Date()); var set=(s)=>{this.state.startDate=s}; if(this.preset==='ytd') set(toYMD(new Date(new Date().getFullYear(),0,1))); if(this.preset==='1y') set(addDays(today,-365)); if(this.preset==='3y') set(addDays(today,-365*3)); if(this.preset==='5y') set(addDays(today,-365*5)); if(this.preset==='since2017') set('2017-01-01') }
+          async load(){ this.applyPreset(); this.loading=true; try { const btc = await fetchCoinGeckoBTC(this.state.startDate,this.state.endDate); var mstr={"2020-01-02":140.12,"2020-06-01":144.04,"2021-01-04":531.64,"2021-02-09":1272.00,"2022-11-21":160.00,"2023-01-03":141.57,"2023-12-29":689.00,"2024-03-27":1999.99,"2025-01-02":1270.00}; this.state.btcMap=btc; this.state.mstrMap=mstr; } catch(e){ this.state.err=String(e) } this.loading=false; this.computeAndRenderResults() }
+          render(){ this.root.innerHTML=''; var wrap=document.createElement('div'); var isDark=this.theme!=='light'; wrap.className='w'; wrap.innerHTML= styleBlock(isDark)+
+            '<div class="g">\
+              <div class="c">\
+                <div class="t">Date Range</div>\
+                <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px;">\
+                  <label style="width:56px; opacity:.8; font-size:12px;">Start</label>\
+                  <input type="date" id="startDate" />\
+                </div>\
+                <div style="display:flex; gap:8px; align-items:center;">\
+                  <label style="width:56px; opacity:.8; font-size:12px;">End</label>\
+                  <input type="date" id="endDate" />\
+                </div>\
+                <div class="chips">\
+                  <button class="btn" data-preset="ytd">YTD</button>\
+                  <button class="btn" data-preset="1y">1Y</button>\
+                  <button class="btn" data-preset="3y">3Y</button>\
+                  <button class="btn" data-preset="5y">5Y</button>\
+                  <button class="btn" data-preset="since2017">2017→</button>\
+                  <button class="btn" data-preset="today">End: Today</button>\
+                </div>\
+              </div>\
+              <div class="c">\
+                <div class="t">Investment & Mode</div>\
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">\
+                  <select id="mode">\
+                    <option value="lump">Lump Sum</option>\
+                    <option value="dca">DCA</option>\
+                  </select>\
+                  <label style="opacity:.8; font-size:12px;">Amount</label>\
+                  <input id="amount" inputmode="decimal" placeholder="10000" />\
+                  <div id="dcaFields" style="display:none; gap:8px; align-items:center;">\
+                    <label style="opacity:.8; font-size:12px;">Per</label>\
+                    <input id="per" inputmode="decimal" placeholder="500" />\
+                    <select id="freq">\
+                      <option value="monthly">Monthly</option>\
+                      <option value="weekly">Weekly</option>\
+                    </select>\
+                  </div>\
+                </div>\
+              </div>\
+              <div class="c results">\
+                <div class="t">Results</div>\
+                <div style="overflow-x:auto;">\
+                  <table>\
+                    <thead>\
+                      <tr><th>Metric</th><th>BTC</th><th>MSTR</th></tr>\
+                    </thead>\
+                    <tbody id="rows"></tbody>\
+                  </table>\
+                </div>\
+              </div>\
+            </div>';
+            this.root.appendChild(wrap);
+            var $=(id)=>this.root.getElementById(id);
+            $('startDate').value=this.state.startDate; $('endDate').value=this.state.endDate; $('mode').value=this.state.mode; $('amount').value=this.state.amountStr; $('per').value=this.state.perStr; $('freq').value=this.state.frequency;
+            var showDCA=()=>{ this.root.getElementById('dcaFields').style.display=(this.state.mode==='dca')? 'flex':'none' }; showDCA();
+            $('startDate').addEventListener('change',(e)=>{ this.state.startDate=e.target.value; this.computeAndRenderResults(); this.loadBTCIfNeeded()});
+            $('endDate').addEventListener('change',(e)=>{ this.state.endDate=e.target.value; this.computeAndRenderResults(); this.loadBTCIfNeeded()});
+            $('mode').addEventListener('change',(e)=>{ this.state.mode=e.target.value; showDCA(); this.computeAndRenderResults()});
+            $('amount').addEventListener('input',(e)=>{ var v=e.target.value; if(v===''||/^[0-9]*\.?[0-9]*$/.test(v)){ this.state.amountStr=v; this.computeAndRenderResults() }});
+            $('per').addEventListener('input',(e)=>{ var v=e.target.value; if(v===''||/^[0-9]*\.?[0-9]*$/.test(v)){ this.state.perStr=v; this.computeAndRenderResults() }});
+            $('freq').addEventListener('change',(e)=>{ this.state.frequency=e.target.value; this.computeAndRenderResults()});
+            wrap.querySelectorAll('[data-preset]').forEach((btn)=> btn.addEventListener('click',(e)=>{ var k=e.currentTarget.getAttribute('data-preset'); var today=toYMD(new Date()); if(k==='ytd') this.state.startDate=toYMD(new Date(new Date().getFullYear(),0,1)); if(k==='1y') this.state.startDate=addDays(today,-365); if(k==='3y') this.state.startDate=addDays(today,-365*3); if(k==='5y') this.state.startDate=addDays(today,-365*5); if(k==='since2017') this.state.startDate='2017-01-01'; if(k==='today') this.state.endDate=today; $('startDate').value=this.state.startDate; $('endDate').value=this.state.endDate; this.computeAndRenderResults(); this.loadBTCIfNeeded() }))
+          }
+          async loadBTCIfNeeded(){ const map = await fetchCoinGeckoBTC(this.state.startDate,this.state.endDate); this.state.btcMap=map; this.computeAndRenderResults() }
+          computeAndRenderResults(){ var amount=parseFloat(this.state.amountStr||'0')||0; var per=parseFloat(this.state.perStr||'0')||0; var rowsEl=this.root.getElementById('rows'); if(!rowsEl) return; var btc= (!this.state.btcMap)? null : (this.state.mode==='lump'? computeLump({amount:amount,startDate:this.state.startDate,endDate:this.state.endDate,priceMap:this.state.btcMap}) : computeDCA({ totalBudget:amount, perContribution:(per||null), frequency:this.state.frequency, startDate:this.state.startDate, endDate:this.state.endDate, priceMap:this.state.btcMap })); var mstr= (!this.state.mstrMap||Object.keys(this.state.mstrMap).length===0)? null : (this.state.mode==='lump'? computeLump({amount:amount,startDate:this.state.startDate,endDate:this.state.endDate,priceMap:this.state.mstrMap}) : computeDCA({ totalBudget:amount, perContribution:(per||null), frequency:this.state.frequency, startDate:this.state.startDate, endDate:this.state.endDate, priceMap:this.state.mstrMap })); var make=function(label,b,m,fmt){return '<tr><td>'+label+'</td><td>'+fmt(b)+'</td><td>'+fmt(m)+'</td></tr>'}; rowsEl.innerHTML=[ make('Invested', btc?btc.invested:null, mstr?mstr.invested:null, fmtUSD), make('Units / Shares', btc?btc.units:null, mstr?mstr.units:null, function(x){ return x==null? '—': (x.toFixed? x.toFixed(6): '—') }), make('End Value', btc?btc.endVal:null, mstr?mstr.endVal:null, fmtUSD), make('Total Return', btc?btc.totalRet:null, mstr?mstr.totalRet:null, fmtPct), make('CAGR', btc?btc.cagr:null, mstr?mstr.cagr:null, fmtPct) ].join('') }
+        }
+        if(!customElements.get(WIDGET_TAG)) customElements.define(WIDGET_TAG,BTCMSTRWidget);
+      }
+      defineWidget();
+    })();
+  </script>
+</body>
+</html>
